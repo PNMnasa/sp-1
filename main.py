@@ -53,11 +53,12 @@ class BoDinhDangBaoCao:
     """Lớp phụ chuyên trách in bảng Top 10, phân bố theo giờ và đối chiếu sách PY4E."""
 
     @staticmethod
-    def in_top_10_nguoi_gui(xep_hang_gui: list[tuple[str, int]]) -> None:
-        print("\n--- BẢNG TOP 10 NGƯỜI GỬI NHIỀU THƯ NHẤT ---")
+    def in_top_10_nguoi_gui(xep_hang_gui: list[tuple[str, int]], top_n=10) -> None:
+        top_n = max(1, min(top_n, len(xep_hang_gui)))
+        print(f"\n--- BẢNG TOP {top_n} NGƯỜI GỬI NHIỀU THƯ NHẤT ---")
         print(f"{'Hạng':<6} {'Địa chỉ email người gửi':<42} {'Số thư':>8}")
         print("-" * 60)
-        for hang, (email, so_luong) in enumerate(xep_hang_gui[:10], start=1):
+        for hang, (email, so_luong) in enumerate(xep_hang_gui[:top_n], start=1):
             print(f"{hang:<6} {email:<42} {so_luong:>8}")
 
     @staticmethod
@@ -167,7 +168,7 @@ if __name__ == "__main__":
         print("Error: FileNotFound")
         exit(0)
 
-    ung_dung = PhanTichMbox(chon_tep_mbox())
+    ung_dung = PhanTichMbox(pathchossen)
     try:
         ung_dung.chay_phan_tich()
         ung_dung.xuat_ket_qua()

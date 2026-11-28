@@ -53,7 +53,7 @@ class BoDinhDangBaoCao:
     """Lớp phụ chuyên trách in bảng Top 10, phân bố theo giờ và đối chiếu sách PY4E."""
 
     @staticmethod
-    def in_top_10_nguoi_gui(xep_hang_gui: list[tuple[str, int]], top_n=10) -> None:
+    def in_top_nguoi_gui(xep_hang_gui: list[tuple[str, int]], top_n=10) -> None:
         top_n = max(1, min(top_n, len(xep_hang_gui)))
         print(f"\n--- BẢNG TOP {top_n} NGƯỜI GỬI NHIỀU THƯ NHẤT ---")
         print(f"{'Hạng':<6} {'Địa chỉ email người gửi':<42} {'Số thư':>8}")
@@ -146,7 +146,7 @@ class PhanTichMbox:
             print(f"3. Tên miền nhiều nhất  : {top_mien[0][0]} ({top_mien[0][1]} thư)")
         print("=" * 72)
 
-        self.bo_bao_cao.in_top_10_nguoi_gui(top_gui)
+        self.bo_bao_cao.in_top_nguoi_gui(top_gui)
         self.bo_bao_cao.in_phan_bo_theo_gio(phan_bo_gio)
         self.bo_bao_cao.in_top_ten_mien(top_mien, top_n=10)
         self.bo_bao_cao.in_doi_chieu_py4e(phan_bo_gio)

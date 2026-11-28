@@ -80,19 +80,6 @@ class BoDinhDangBaoCao:
         for hang, (mien, so_luong) in enumerate(xep_hang_mien[:top_n], start=1):
             print(f"{hang:<6} {mien:<35} {so_luong:>8}")
 
-    @staticmethod
-    def in_doi_chieu_py4e(danh_sach_gio: list[tuple[str, int]]) -> None:
-        print("\n--- ĐỐI CHIẾU VỚI BÀI TẬP MẪU PYTHON FOR EVERYBODY (PY4E) ---")
-        print(
-            "* Ch.9 (Ex 9.4): Đếm tần suất người gửi qua dòng 'From ' và tìm người gửi nhiều nhất "
-            "(với mbox-short.txt chuẩn PY4E, 'cwen@iupui.edu' đứng đầu với 5 lần)."
-        )
-        print(
-            "* Ch.10 (Ex 10.2): Đếm thư theo giờ và in sắp xếp tăng dần theo giờ ('00'..'23')."
-        )
-        print("  Danh sách tuple (giờ, số_lượng) đã sắp xếp theo giờ:")
-        print(" ", danh_sach_gio)
-
 
 # ==============================================================================
 # LỚP CHÍNH PHÂN TÍCH NHẬT KÝ MBOX (SỬ DỤNG CÁC LỚP PHỤ)
@@ -149,7 +136,6 @@ class PhanTichMbox:
         self.bo_bao_cao.in_top_nguoi_gui(top_gui)
         self.bo_bao_cao.in_phan_bo_theo_gio(phan_bo_gio)
         self.bo_bao_cao.in_top_ten_mien(top_mien, top_n=10)
-        self.bo_bao_cao.in_doi_chieu_py4e(phan_bo_gio)
 
 
 def chon_tep_mbox() -> str | None:
@@ -162,13 +148,13 @@ def chon_tep_mbox() -> str | None:
 
 if __name__ == "__main__":
     
-    pathchossen = sys.argv[1] if len(sys.argv) > 1 else chon_tep_mbox()
+    path_chosen = sys.argv[1] if len(sys.argv) > 1 else chon_tep_mbox()
 
-    if pathchossen is None:
+    if path_chosen is None:
         print("Error: FileNotFound")
         exit(0)
 
-    ung_dung = PhanTichMbox(pathchossen)
+    ung_dung = PhanTichMbox(path_chosen)
     try:
         ung_dung.chay_phan_tich()
         ung_dung.xuat_ket_qua()
